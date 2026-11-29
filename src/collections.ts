@@ -14,12 +14,33 @@ export interface Collection {
 
 export const COLLECTIONS: Collection[] = [
   {
+    slug: "christmas",
+    title: "Christmas Dinner & Cookies",
+    emoji: "🎄",
+    description: "An ad-free Christmas menu: glazed ham or prime rib, sides, Christmas morning breakfast, cookies, candy and holiday drinks. Straight to the ingredients.",
+    intro: "Christmas dinner, Christmas morning and the cookie tray, with nothing between you and the ingredient list. The cookies, bark and breakfast all get made ahead, so the day itself is mostly the roast.",
+    featured: true,
+    plan: [
+      { when: "1–2 weeks before", what: "Bake the cookies and make the peppermint bark. Snowballs keep in a tin; sugar and gingerbread cookies freeze uniced for a month." },
+      { when: "2–3 days before", what: "Salt the prime rib and refrigerate it uncovered. Make the scalloped potatoes and refrigerate. Make the eggnog." },
+      { when: "Christmas Eve", what: "Assemble the breakfast casserole and the cinnamon rolls and refrigerate both overnight. Cut the root vegetables." },
+      { when: "Christmas morning", what: "Bake the cinnamon rolls and casserole while presents get opened. Warm the hot chocolate." },
+      { when: "Afternoon", what: "Ham or prime rib in the oven. Reheat the potatoes and roast the vegetables while the meat rests." },
+    ],
+    sections: [
+      { heading: "The main", recipes: ["brown-sugar-glazed-ham", "garlic-herb-prime-rib"] },
+      { heading: "Sides", recipes: ["creamy-scalloped-potatoes", "roasted-root-vegetables", "garlic-mashed-potatoes", "maple-balsamic-brussels-sprouts", "honey-glazed-carrots", "soft-dinner-rolls"] },
+      { heading: "Christmas morning", recipes: ["overnight-cinnamon-rolls", "christmas-morning-breakfast-casserole", "classic-french-toast"] },
+      { heading: "Cookies & candy", recipes: ["cut-out-sugar-cookies", "soft-gingerbread-cookies", "snowball-cookies", "peppermint-bark", "chocolate-chip-cookies"] },
+      { heading: "To drink", recipes: ["rich-hot-chocolate", "homemade-eggnog", "mulled-apple-cider"] },
+    ],
+  },
+  {
     slug: "thanksgiving",
     title: "Thanksgiving Dinner",
     emoji: "🦃",
     description: "A complete, ad-free Thanksgiving menu: turkey, gravy, stuffing, sides, pies and leftovers — every recipe straight to the ingredients.",
     intro: "Everything for the big meal, with nothing between you and the ingredient list. Most of the sides and both pies can be made ahead, so the day itself is mostly the turkey.",
-    featured: true,
     plan: [
       { when: "4–5 days before", what: "Move a frozen turkey to the fridge to thaw — 24 hours for every 4–5 lb." },
       { when: "2–3 days before", what: "Dry-brine the turkey. Make pie dough and cranberry sauce." },
