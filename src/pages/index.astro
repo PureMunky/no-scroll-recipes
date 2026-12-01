@@ -8,6 +8,11 @@ import { COLLECTIONS } from "../collections";
 
 const all = await allRecipes();
 const featured = COLLECTIONS.filter((c) => c.featured);
+// Seasonal banners: hidden at build time if outside their window; the inline script below
+// re-checks against the visitor's own date, so a banner hands over without a redeploy.
+const today = new Date().toISOString().slice(0, 10);
+const inWindow = (c: (typeof featured)[number]) =>
+  (!c.featuredFrom || today >= c.featuredFrom) && (!c.featuredUntil || today <= c.featuredUntil);
 const latest = [...all]
   .sort((a, b) => b.data.added.getTime() - a.data.added.getTime() || a.data.title.localeCompare(b.data.title))
   .slice(0, 24);
@@ -24,12 +29,22 @@ const latest = [...all]
   </section>
 
   {featured.map((c) => (
-    <a class="feature" href={url(`/collections/${c.slug}/`)}>
+    <a class="feature" href={url(`/collections/${c.slug}/`)} data-from={c.featuredFrom} data-until={c.featuredUntil} hidden={!inWindow(c)}>
       <span class="f-emoji" aria-hidden="true">{c.emoji}</span>
       <span><b>{c.title}</b><span class="f-sub">{c.sections.reduce((n, s) => n + s.recipes.length, 0)} recipes + a make-ahead game plan</span></span>
       <span class="f-go" aria-hidden="true">→</span>
     </a>
   ))}
+  <script is:inline>
+    (() => {
+      const d = new Date();
+      const t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      for (const el of document.querySelectorAll(".feature")) {
+        const f = el.dataset.from, u = el.dataset.until;
+        el.hidden = (f && t < f) || (u && t > u) ? true : false;
+      }
+    })();
+  </script>
 
   <h2 class="section-h">Fresh in the kitchen</h2>
   <ul class="grid">{latest.map((r) => <RecipeCard recipe={r} />)}</ul>
@@ -44,6 +59,7 @@ const latest = [...all]
   .section-h{font-size:22px;margin:8px 0 14px}
   .more{text-align:center;margin:-10px 0 34px}
   .feature{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:16px;padding:16px 18px;margin:0 0 26px;text-decoration:none}
+  .feature[hidden]{display:none}
   .f-emoji{font-size:34px}
   .feature b{font-family:Fraunces,Georgia,serif;font-size:20px;display:block}
   .f-sub{color:var(--muted);font-size:14px}

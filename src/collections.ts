@@ -10,9 +10,36 @@ export interface Collection {
   plan?: { when: string; what: string }[];   // optional game-plan timeline
   sections: { heading: string; recipes: string[] }[];
   featured?: boolean;             // show a banner on the home page
+  // Optional window for the banner, as "YYYY-MM-DD" (inclusive, visitor's local date).
+  // Lets a seasonal banner hand over to the next one without a redeploy.
+  featuredFrom?: string;
+  featuredUntil?: string;
 }
 
 export const COLLECTIONS: Collection[] = [
+  {
+    slug: "new-years",
+    title: "New Year's Eve & New Year's Day",
+    emoji: "🥂",
+    description: "An ad-free New Year's menu: party bites and a sparkling punch for the countdown, then the lucky New Year's Day dinner and brunch. Straight to the ingredients.",
+    intro: "Snacks for midnight and the good-luck dinner the next day, with nothing between you and the ingredient list. Black-eyed peas for coins, greens for dollars, pork because the pig roots forward. Almost all of it gets made the day before.",
+    featured: true,
+    featuredFrom: "2026-12-26",
+    plan: [
+      { when: "2–3 days before", what: "Make the cheese ball (roll it in nuts the day of). Shop for the peas, greens and pork." },
+      { when: "Dec 30", what: "Bake the meatballs and refrigerate. Make the Texas caviar and the cocktail sauce. Freeze an ice ring for the punch." },
+      { when: "New Year's Eve afternoon", what: "Cook the pork and sauerkraut and the collards for tomorrow. Poach the shrimp. Assemble the spinach dip and roll the pigs in a blanket." },
+      { when: "When guests arrive", what: "Warm the meatballs in a slow cooker. Bake the dip and the pigs in a blanket. Mix the punch, adding the soda last." },
+      { when: "Before midnight", what: "Dip the strawberries and chill them 15 minutes. Pour the bubbles." },
+      { when: "New Year's Day", what: "Dutch baby for brunch. Simmer the Hoppin' John, bake the cornbread, and reheat the pork and greens for dinner." },
+    ],
+    sections: [
+      { heading: "Party bites", recipes: ["hot-spinach-artichoke-dip", "cocktail-meatballs", "pigs-in-a-blanket", "classic-shrimp-cocktail", "cheddar-pecan-cheese-ball", "classic-deviled-eggs", "chunky-guacamole", "smooth-hummus", "stovetop-popcorn"] },
+      { heading: "Midnight sweets & drinks", recipes: ["chocolate-dipped-strawberries", "fudgy-brownies", "sparkling-cranberry-punch"] },
+      { heading: "New Year's Day brunch", recipes: ["dutch-baby-pancake", "buttermilk-waffles", "soft-scrambled-eggs", "make-ahead-breakfast-burritos"] },
+      { heading: "The lucky dinner", recipes: ["hoppin-john", "southern-collard-greens", "skillet-cornbread", "pork-and-sauerkraut", "garlic-mashed-potatoes", "texas-caviar", "hearty-lentil-soup"] },
+    ],
+  },
   {
     slug: "christmas",
     title: "Christmas Dinner & Cookies",
@@ -20,6 +47,7 @@ export const COLLECTIONS: Collection[] = [
     description: "An ad-free Christmas menu: glazed ham or prime rib, sides, Christmas morning breakfast, cookies, candy and holiday drinks. Straight to the ingredients.",
     intro: "Christmas dinner, Christmas morning and the cookie tray, with nothing between you and the ingredient list. The cookies, bark and breakfast all get made ahead, so the day itself is mostly the roast.",
     featured: true,
+    featuredUntil: "2026-12-25",
     plan: [
       { when: "1–2 weeks before", what: "Bake the cookies and make the peppermint bark. Snowballs keep in a tin; sugar and gingerbread cookies freeze uniced for a month." },
       { when: "2–3 days before", what: "Salt the prime rib and refrigerate it uncovered. Make the scalloped potatoes and refrigerate. Make the eggnog." },
