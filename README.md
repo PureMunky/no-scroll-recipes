@@ -24,7 +24,7 @@ src/
 ```
 
 ## Collections
-Curated pages like `/collections/thanksgiving/` live in `src/collections.ts`: a title, an optional game plan, and sections of recipe ids. Set `featured: true` to put a banner on the home page. A typo in a recipe id fails the build.
+Curated pages like `/collections/thanksgiving/` live in `src/collections.ts`: a title, an optional game plan, and sections of recipe ids. Set `featured: true` to put a banner on the home page. Add `featuredFrom` / `featuredUntil` ("YYYY-MM-DD", inclusive) to show it only in a date window; the home page checks the visitor's date, so seasonal banners hand over without a redeploy. A typo in a recipe id fails the build.
 
 ## Submissions
 1. A reader fills in the **Submit a recipe** issue form.
