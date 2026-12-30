@@ -1,7 +1,7 @@
 export const SITE = {
   name: "No Scroll Recipes",
   tagline: "The recipe. Right away.",
-  description: "Ad-free recipes with no life stories and no pop-ups. Tap a dish and get the ingredients and steps. Reader-supported.",
+  description: "Recipes without ads, pop-ups or life stories. Tap a dish and get the ingredients and steps. Reader-supported.",
   pageSize: 48,
 };
 

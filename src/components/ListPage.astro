@@ -5,9 +5,9 @@ import TagBar from "./TagBar.astro";
 import type { Page } from "astro";
 import type { Recipe } from "../lib/recipes";
 
-interface Props { page: Page<Recipe>; heading: string; active: string; description: string }
-const { page, heading, active, description } = Astro.props;
-const title = page.currentPage > 1 ? `${heading} — page ${page.currentPage}` : heading;
+interface Props { page: Page<Recipe>; heading: string; active: string; description: string; title?: string }
+const { page, heading, active, description, title: pageTitle = heading } = Astro.props;
+const title = page.currentPage > 1 ? `${pageTitle} — page ${page.currentPage}` : pageTitle;
 ---
 <Base title={title} description={description}>
   <h1>{heading}</h1>

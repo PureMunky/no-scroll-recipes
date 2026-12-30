@@ -5,8 +5,10 @@ import Donate from "../components/Donate.astro";
 
 interface Props { title?: string; description?: string; noindex?: boolean; image?: string }
 const { title, description = SITE.description, noindex = false, image } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ad-free recipes, no life stories`;
+const fullTitle = title ? `${title} · ${SITE.name}` : `Recipes without ads or life stories · ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Link previews use the dish photo when there is one, otherwise the site's own card (never a stand-in for the dish).
+const shareImage = image ?? new URL(url("/share-card.png"), Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -21,8 +23,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
-  {image && <meta property="og:image" content={image}>}
-  <meta name="twitter:card" content={image ? "summary_large_image" : "summary"}>
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:image" content={shareImage}>
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml">
   <link rel="sitemap" href={url("/sitemap-index.xml")}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
