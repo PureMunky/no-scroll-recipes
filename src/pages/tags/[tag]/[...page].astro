@@ -12,6 +12,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page, tag } = Astro.props;
+// "<tag> recipes without ads" is how people search for a site like this.
+const title = `${tag} recipes without ads${tag === "Quick" ? " (30 min or less)" : ""}`;
 const heading = tag === "Quick" ? "Quick recipes (30 min or less)" : `${tag} recipes`;
 ---
-<ListPage page={page} heading={heading} active={Astro.params.tag!} description={`${heading} from ${SITE.name} — straight to the ingredients and steps, no ads.`} />
+<ListPage page={page} title={title} heading={heading} active={Astro.params.tag!} description={`${heading} from ${SITE.name} — straight to the ingredients and steps, no ads.`} />

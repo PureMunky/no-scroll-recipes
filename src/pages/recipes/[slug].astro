@@ -3,8 +3,9 @@ import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import Base from "../../layouts/Base.astro";
+import RecipeCard from "../../components/RecipeCard.astro";
 import { safeJson } from "../../lib/format";
-import { allRecipes, describe, fmtTime, ingredientLine, isoDuration, tagsOf, tagSlug, url, type Recipe } from "../../lib/recipes";
+import { allRecipes, collectionsOf, describe, fmtTime, ingredientLine, isoDuration, relatedRecipes, tagsOf, tagSlug, url, type Recipe } from "../../lib/recipes";
 import { SITE } from "../../config";
 
 export const getStaticPaths = (async () => {
@@ -16,6 +17,9 @@ const d = recipe.data;
 const { Content } = await render(recipe);
 const tags = tagsOf(recipe);
 const description = describe(recipe);
+const related = await relatedRecipes(recipe);
+const inCollections = collectionsOf(recipe);
+const pageUrl = new URL(url(`/recipes/${recipe.id}/`), Astro.site).href;
 // Absolute photo URLs for search engines and link previews (Google prefers several aspect ratios, ≥1200px wide).
 const photos = d.image
   ? [...new Set(await Promise.all([[1200, undefined], [1200, 900], [1200, 1200]].map(async ([w, h]) => {
@@ -43,11 +47,11 @@ const jsonLd = {
     ...(d.tags.includes("Gluten-free") ? ["https://schema.org/GlutenFreeDiet"] : []),
   ],
   recipeIngredient: d.ingredients.map((i) => ingredientLine(i)),
-  recipeInstructions: d.steps.map((text, n) => ({ "@type": "HowToStep", position: n + 1, text })),
+  recipeInstructions: d.steps.map((text, n) => ({ "@type": "HowToStep", position: n + 1, text, url: `${pageUrl}#step-${n + 1}` })),
 };
 const scaleData = { id: recipe.id, servings: d.servings, ingredients: d.ingredients };
 ---
-<Base title={d.title} description={description} image={photos[0]}>
+<Base title={`${d.title} Recipe`} description={description} image={photos[0]}>
   <script slot="head" type="application/ld+json" set:html={safeJson(jsonLd)} />
   <article class="recipe" data-pagefind-body>
     <a class="back" href={url("/browse/")} data-pagefind-ignore>← All recipes</a>
@@ -77,7 +81,7 @@ const scaleData = { id: recipe.id, servings: d.servings, ingredients: d.ingredie
 
       <section class="panel">
         <h2>Steps</h2>
-        <ol class="steps">{d.steps.map((s, n) => <li data-s={n}>{s}</li>)}</ol>
+        <ol class="steps">{d.steps.map((s, n) => <li id={`step-${n + 1}`} data-s={n}>{s}</li>)}</ol>
         {d.tip && <div class="note"><b>Tip:</b> {d.tip}</div>}
         <div class="extra"><Content /></div>
         <div class="actions" data-pagefind-ignore>
@@ -90,6 +94,13 @@ const scaleData = { id: recipe.id, servings: d.servings, ingredients: d.ingredie
     <p class="by" data-pagefind-ignore>By {d.author}</p>
     <div class="inline-donate" data-pagefind-ignore>Made this tonight? <a href="#support">Chip in a few bucks</a> to keep {SITE.name} ad-free.</div>
   </article>
+  <section class="related">
+    <h2>More like this</h2>
+    {inCollections.length > 0 && (
+      <p>Part of {inCollections.map((c, i) => <>{i > 0 && " · "}<a href={url(`/collections/${c.slug}/`)}>{c.title}</a></>)}</p>
+    )}
+    <ul class="grid">{related.map((r) => <RecipeCard recipe={r} />)}</ul>
+  </section>
   <script type="application/json" id="recipe-data" set:html={safeJson({ ...scaleData, title: d.title, steps: d.steps })} />
 </Base>
 
@@ -164,8 +175,11 @@ const scaleData = { id: recipe.id, servings: d.servings, ingredients: d.ingredie
   .by{color:var(--muted);font-size:13px;margin:16px 0 0}
   .inline-donate{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
   .inline-donate a{color:var(--accent);font-weight:600}
+  .related h2{font-size:22px;margin:0 0 6px}
+  .related p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .steps li{scroll-margin-top:70px}
   @media print{
-    :global(.site-header),:global(.site-footer),:global(#support),.back,.actions,.inline-donate,.hint,.scale button{display:none!important}
+    :global(.site-header),:global(.site-footer),:global(#support),.back,.related,.actions,.inline-donate,.hint,.scale button{display:none!important}
     .panel{border:0;padding:0}
     .cols{grid-template-columns:1fr}
   }

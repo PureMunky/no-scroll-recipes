@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { fmtTime } from "./format";
+import { COLLECTIONS } from "../collections";
 export { fmtTime, isoDuration, fmtQty, unitLabel, ingredientLine } from "./format";
 
 export type Recipe = CollectionEntry<"recipes">;
@@ -40,6 +41,35 @@ export function describe(r: Recipe): string {
   if (r.data.description) return r.data.description;
   const t = tagsOf(r).map((x) => x.toLowerCase()).join(", ");
   return `${r.data.title}: ${r.data.ingredients.length} ingredients, ${fmtTime(r.data.time)}, serves ${r.data.servings}. ${t}. No ads, no life story — just the recipe.`.slice(0, 160);
+}
+
+/** Collections that list this recipe. */
+export const collectionsOf = (r: Recipe) =>
+  COLLECTIONS.filter((c) => c.sections.some((s) => s.recipes.includes(r.id)));
+
+const COURSES = ["Breakfast", "Lunch", "Dinner", "Soup", "Side", "Dessert", "Snack", "Drink"];
+/**
+ * Recipes to link from the bottom of `r`: same collection section and course first, then other shared tags.
+ * Ties go to the next recipes alphabetically (wrapping around), so links spread over the whole site
+ * instead of piling up on the first few titles.
+ */
+export async function relatedRecipes(r: Recipe, count = 6): Promise<Recipe[]> {
+  const all = await allRecipes();
+  const at = all.findIndex((x) => x.id === r.id);
+  const tags = tagsOf(r);
+  // Sections of a collection are hand-picked to go together ("The lucky dinner"), so they count most.
+  const sections = COLLECTIONS.flatMap((c) => c.sections).filter((s) => s.recipes.includes(r.id));
+  return all
+    .map((x, i) => ({
+      x,
+      gap: (i - at + all.length) % all.length,
+      score: tagsOf(x).filter((t) => tags.includes(t)).reduce((n, t) => n + (COURSES.includes(t) ? 3 : 1), 0)
+        + (sections.some((s) => s.recipes.includes(x.id)) ? 5 : 0),
+    }))
+    .filter(({ gap }) => gap > 0)
+    .sort((a, b) => b.score - a.score || a.gap - b.gap)
+    .slice(0, count)
+    .map(({ x }) => x);
 }
 
 /** Prefix a site path with the configured base. */
