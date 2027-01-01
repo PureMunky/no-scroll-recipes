@@ -18,6 +18,31 @@ export interface Collection {
 
 export const COLLECTIONS: Collection[] = [
   {
+    slug: "super-bowl",
+    title: "Super Bowl Party Food",
+    emoji: "🏈",
+    description: "An ad-free game day menu: wings, nachos, hot dips, sliders, two kinds of chili and desserts you can make ahead. Straight to the ingredients.",
+    intro: "Everything for the big game, with nothing between you and the ingredient list. Pick two dips, one big pot and something crisp from the oven. Most of it gets made the day before, so you can actually watch.",
+    featured: true,
+    featuredFrom: "2027-01-02",
+    featuredUntil: "2027-02-14",
+    plan: [
+      { when: "Up to a week before", what: "Make the buckeyes and refrigerate them. Bake the pretzel bites and freeze them unsalted." },
+      { when: "2 days before", what: "Cook the chili and refrigerate it. Mix the ranch dip. Make the coleslaw dressing." },
+      { when: "The day before", what: "Coat the wings and leave them uncovered in the fridge. Assemble the Buffalo chicken dip and the sliders. Fill the poppers. Bake and scoop the potato skins. Bake the brownies." },
+      { when: "Game day morning", what: "Start the pulled pork, 8 hours before you want to eat. Layer the seven-layer dip. Brown the nacho beef and shred the cheese." },
+      { when: "90 minutes before kickoff", what: "Bake the wings first, then finish the poppers and potato skins. Warm the chili. Make the queso and keep it in a small slow cooker." },
+      { when: "30 minutes before kickoff", what: "Bake the sliders and the Buffalo chicken dip. Mash the guacamole. Put out the cold dips." },
+      { when: "Halftime", what: "Nachos in the oven, 8 minutes. Bring out dessert. Anything cold that's been out 2 hours goes back in the fridge." },
+    ],
+    sections: [
+      { heading: "Wings & hot snacks", recipes: ["crispy-baked-buffalo-wings", "loaded-sheet-pan-nachos", "loaded-potato-skins", "baked-jalapeno-poppers", "soft-pretzel-bites", "pigs-in-a-blanket", "cocktail-meatballs"] },
+      { heading: "Dips", recipes: ["buffalo-chicken-dip", "white-queso-dip", "seven-layer-dip", "buttermilk-ranch-dip", "chunky-guacamole", "fresh-pico-de-gallo", "hot-spinach-artichoke-dip", "texas-caviar"] },
+      { heading: "Chili, sliders & sandwiches", recipes: ["white-chicken-chili", "beef-chili", "ham-and-cheese-sliders", "slow-cooker-pulled-pork", "creamy-coleslaw", "skillet-cornbread"] },
+      { heading: "Sweets for the second half", recipes: ["peanut-butter-buckeyes", "fudgy-brownies", "chocolate-chip-cookies", "crispy-rice-treats"] },
+    ],
+  },
+  {
     slug: "new-years",
     title: "New Year's Eve & New Year's Day",
     emoji: "🥂",
@@ -25,6 +50,7 @@ export const COLLECTIONS: Collection[] = [
     intro: "Snacks for midnight and the good-luck dinner the next day, with nothing between you and the ingredient list. Black-eyed peas for coins, greens for dollars, pork because the pig roots forward. Almost all of it gets made the day before.",
     featured: true,
     featuredFrom: "2026-12-26",
+    featuredUntil: "2027-01-01",
     plan: [
       { when: "2–3 days before", what: "Make the cheese ball (roll it in nuts the day of). Shop for the peas, greens and pork." },
       { when: "Dec 30", what: "Bake the meatballs and refrigerate. Make the Texas caviar and the cocktail sauce. Freeze an ice ring for the punch." },
